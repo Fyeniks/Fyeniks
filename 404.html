@@ -4,30 +4,45 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <meta name="description" content="Page not found — Fyeniks." />
-    <title>404 — Fyeniks</title>
+    <meta name="description" content="Page not found | Fyeniks." />
+    <title>Page not found | Fyeniks</title>
+    <base href="/" />
+    <script>
+      if (location.protocol === 'file:') document.querySelector('base').remove();
+    </script>
     <link rel="icon" type="image/png" href="assets/favicon.png?v=123" />
     <link rel="shortcut icon" href="assets/favicon.ico?v=123" />
-    <link rel="stylesheet" href="style.css?v=128" />
+
+    <link rel="stylesheet" href="assets/style.css" />
   </head>
   <body class="subpage-body error-page" data-page="404">
-    <div class="ambient ambient-1"></div>
-    <div class="ambient ambient-2"></div>
-    <div class="grain"></div>
     <main class="error-shell">
       <section class="error-card">
-        <span class="error-kicker">FYENIKS · 404</span>
-        <strong class="error-code" aria-hidden="true">404</strong>
-        <h1>Whoops! This page got lost.</h1>
-        <p>The page you were looking for doesn’t exist or may have moved.</p>
-        <div class="error-actions">
-          <a class="error-primary" href="index.html">BACK TO HUB <span>↗</span></a>
-          <a class="error-secondary" href="portfolio.html">VIEW PORTFOLIO</a>
+        <div class="error-code">404</div>
+        <svg class="error-timeline" viewBox="0 0 360 36" aria-hidden="true">
+          <path stroke="#51465e" stroke-dasharray="1 9" d="M0 5H360" stroke-width="5" />
+          <g fill="#ae80ff" fill-opacity=".18" stroke="#ae80ff">
+            <rect x="1" y="13" width="57" height="16" rx="3" />
+            <rect x="63" y="13" width="88" height="16" rx="3" />
+          </g>
+          <g fill="#40e7ee" fill-opacity=".15" stroke="#40e7ee">
+            <rect x="209" y="13" width="67" height="16" rx="3" />
+            <rect x="281" y="13" width="78" height="16" rx="3" />
+          </g>
+          <path fill="#ff66cc" d="M174 0h12v7l-5 5v24h-2V12l-5-5z" />
+        </svg>
+        <h1>Page not found.</h1>
+        <p>This link may be outdated, or the address might be wrong.</p>
+        <div class="cta">
+          <a href="index.html">Back to portfolio ↗</a>
+          <a href="contact.html">Contact me →</a>
         </div>
       </section>
     </main>
-    <footer class="error-footer">© <span data-current-year></span> <span data-brand></span>.</footer>
-    <script src="site-config.js?v=123"></script>
-    <script src="app.js?v=123"></script>
+    <footer></footer>
+
+    <script src="site-config.js"></script>
+    <script src="site-overrides.js"></script>
+    <script src="assets/app.js"></script>
   </body>
 </html>

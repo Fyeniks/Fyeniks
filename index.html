@@ -1,97 +1,87 @@
 <!doctype html>
+
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Fyeniks — video editor for VTubers, streamers and online creators." />
-    <title>✦ Fyeniks ✦</title>
-    <link rel="icon" type="image/png" href="assets/favicon.png?v=126" />
-    <link rel="shortcut icon" href="assets/favicon.ico?v=126" />
-    <link rel="stylesheet" href="style.css?v=129" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta
+      content="Fyeniks is a freelance video editor for VTubers, streamers and online creators. See editing work, services and commissions."
+      name="description"
+    />
+    <meta content="#0c0c0c" name="theme-color" />
+    <title>Fyeniks</title>
+    <link href="assets/favicon.png?v=430" rel="icon" />
+    <link rel="stylesheet" href="assets/style.css" />
   </head>
-  <body class="single-page-home">
-    <a class="launch-promo" href="commission.html" aria-label="View launch commission pricing"></a>
-    <div class="ambient ambient-1"></div>
-    <div class="ambient ambient-2"></div>
-    <div class="grain"></div>
-    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
-
-    <main>
-      <section class="hub-section" aria-label="Fyeniks hub">
-        <div class="hub-stage">
-          <div class="hub-assembly" id="hubCard">
-            <div class="hub-backplate" aria-hidden="true"></div>
-
-            <a
-              class="hub-twitch-status is-loading"
-              id="hubTwitchStatus"
-              href="https://twitch.tv/fyeniks"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Fyeniks Twitch status"
+  <body data-page="work">
+    <main id="work">
+      <section class="intro">
+        <div class="introcopy">
+          <div class="intro-status">
+            <a class="available" href="commission.html"><i></i>Available for work</a>
+            <span id="portfolio-reach" hidden
+              ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 12Q12 -3 22 12Q12 27 2 12Z" />
+                <circle cx="12" cy="12" r="3" /></svg
+              ><strong></strong> views</span
             >
-              <i class="hub-twitch-dot" aria-hidden="true"></i>
-              <span class="hub-twitch-text" data-twitch-text>Checking ✦ Twitch.tv/Fyeniks</span>
-            </a>
-
-            <div class="hub-panels">
-              <aside class="hub-left-panel">
-                <div class="brand-block">
-                  <img class="brand-avatar" src="assets/avatar.png" alt="Fyeniks avatar" />
-                  <div class="brand-copy">
-                    <span class="profile-kicker" data-profile-kicker></span>
-                    <h1 data-brand></h1>
-                    <p data-role-line></p>
-                  </div>
-                </div>
-
-                <div class="sidebar-section">
-                  <span class="sidebar-label">✦ COMMISSION STATUS ✦</span>
-                  <div class="service-list" id="service-list"></div>
-                </div>
-
-                <div class="hub-local-time" aria-label="Local time in Poland">
-                  <span class="hub-local-flag" aria-hidden="true"><i></i><i></i></span>
-                  <strong class="hub-local-clock" id="hubLocalTime">--:-- --</strong>
-                </div>
-
-                <a class="contact-button" href="contact.html">CONTACT ME <span>↗</span></a>
-              </aside>
-
-              <section class="hub-right-panel">
-                <nav class="hub-nav hub-nav-inline" id="site-nav" aria-label="Main navigation"></nav>
-
-                <div class="about-window">
-                  <div class="about-orb about-orb-1" aria-hidden="true"></div>
-                  <div class="about-orb about-orb-2" aria-hidden="true"></div>
-                  <div class="about-grid" aria-hidden="true"></div>
-
-                  <div class="about-copy">
-                    <div class="about-topline">
-                      <span data-eyebrow></span>
-                      <span class="about-index" data-about-index></span>
-                    </div>
-
-                    <h2 data-about-title></h2>
-                    <p class="about-lead" data-about></p>
-                  </div>
-
-                  <aside class="about-side" aria-label="Fyeniks social links">
-                    <div class="about-social-list" id="about-socials"></div>
-                  </aside>
-                </div>
-              </section>
-            </div>
           </div>
+          <h1>Fyeniks<span>.</span></h1>
+          <p>Video editor &amp; motion designer</p>
+          <p>I edit Shorts and YouTube highlights for VTubers and streamers. I also design the thumbnails.</p>
+          <div class="cta">
+            <a href="contact.html">Start a project ↗</a><a href="commission.html">See pricing →</a>
+          </div>
+        </div>
+        <section class="spot" aria-label="Featured edits">
+          <div id="deck"></div>
+          <div class="switch">
+            <button aria-label="Previous featured edit">←</button><span></span
+            ><button aria-label="Next featured edit">→</button>
+          </div>
+        </section>
+      </section>
+      <div class="libraryTop">
+        <h2>Selected work</h2>
+        <label class="search"
+          ><svg
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.3"
+          >
+            <circle cx="10" cy="10" r="6.5" />
+            <path d="M15 15L22 22" /></svg
+          ><input type="search" aria-label="Search projects" placeholder="Search projects or creators…"
+        /></label>
+      </div>
+      <div id="filters" aria-label="Filter projects"></div>
+      <div id="types" aria-label="Project type"></div>
+      <div role="status" id="count"></div>
+      <section id="entries" aria-label="Projects"></section>
+      <dialog id="viewer">
+        <div class="viewerHead"><strong></strong><button aria-label="Close preview">×</button></div>
+        <div id="info"></div>
+        <div id="media"></div>
+        <a target="_blank" rel="noopener">Open on YouTube ↗</a>
+      </dialog>
+      <aside id="reviews" aria-label="Client reviews" hidden></aside>
+      <section class="end">
+        <div>
+          <h2>Got a project in&nbsp;mind?</h2>
+          <p>Tell me what you have in mind. A link to something you like helps, too.</p>
+        </div>
+        <div class="cta">
+          <a href="contact.html">Get in touch ↗</a
+          ><a href="https://ytjobs.co/talent/vitrine/505761" target="_blank" rel="noopener">YT Jobs ↗</a>
         </div>
       </section>
     </main>
-
-    <footer class="home-footer" aria-label="Site footer">
-      © <span data-current-year></span> FYENIKS <span class="footer-dot">•</span> ALL RIGHTS RESERVED
-    </footer>
-
-    <script src="site-config.js?v=126"></script>
-    <script src="app.js?v=126"></script>
+    <footer></footer>
+    <script src="site-config.js"></script>
+    <script src="site-overrides.js"></script>
+    <script src="assets/app.js"></script>
   </body>
 </html>

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>✦ Fyeniks ✦ Studio · Content Editor</title>
+    <link rel="icon" href="assets/favicon.png" />
+    <link rel="stylesheet" href="assets/editor.css" />
+  </head>
+  <body class="fy-editor">
+    <div class="ambient ambient-1"></div>
+    <div class="ambient ambient-2"></div>
+    <header class="editor-topbar">
+      <a href="index.html" class="editor-logo"
+        ><img src="assets/avatar.png" alt="" /> FYENIKS <span>STUDIO</span></a
+      >
+      <div class="editor-actions">
+        <a href="index.html#work" target="_blank" rel="noopener">Preview portfolio ↗</a
+        ><a href="about.html" target="_blank" rel="noopener">Preview About ↗</a
+        ><button id="export" class="editor-primary">Export changes ↓</button>
+      </div>
+    </header>
+    <main class="editor-layout">
+      <aside class="editor-sidebar">
+        <span class="editor-kicker">YOUR CONTENT WORKSPACE</span>
+        <h1>Make it <em>yours.</em></h1>
+        <p>Update your projects and thumbnails without editing HTML.</p>
+        <nav class="editor-tabs" aria-label="Editor sections">
+          <button class="is-active" data-tab="projects">▦ &nbsp; Portfolio projects</button
+          ><button data-tab="home">✦ &nbsp; Homepage picks</button
+          ><button data-tab="settings">⚙ &nbsp; Publish & backup</button>
+        </nav>
+        <div class="editor-note">
+          <strong>How publishing works</strong>
+          <p>
+            Changes are saved as a preview in this browser. Download <code>site-overrides.js</code> and
+            replace that file on your hosting to publish for everyone.
+          </p>
+        </div>
+      </aside>
+      <section class="editor-main">
+        <div id="editor-alert" role="status" aria-live="polite"></div>
+        <div class="editor-pane" id="pane-projects">
+          <div class="editor-heading">
+            <div>
+              <span class="editor-kicker">01 / PROJECT LIBRARY</span>
+              <h2>Your portfolio</h2>
+              <p>Choose a project to edit it, upload a thumbnail, or add something new.</p>
+            </div>
+            <button id="add-project" class="editor-secondary">+ Add project</button>
+          </div>
+          <section class="quick-box">
+            <h3>Quick Add</h3>
+            <p>
+              One YouTube link per line. Add <b>t</b> for Simple, <b>tt</b> for Custom or <b>n</b> to skip the
+              thumbnail gallery. Then enter the creator’s Twitch username, with or without @.
+              Add <b>com</b> or <b>commission</b> for client work, <b>fan</b> for a fan edit,
+              <b>concept</b> for personal work or <b>none</b> for no label.
+              Use <b>short</b> for Shorts shared via youtu.be or <b>video</b> for regular videos.
+            </p>
+            <textarea
+              id="quick-input"
+              rows="3"
+              aria-label="Quick Add YouTube links"
+              placeholder="https://youtube.com/shorts/XXXXXXXXXXX t Ironmouse com"
+            ></textarea>
+            <div>
+              <button type="button" class="editor-primary" id="quick-add">Add to portfolio</button
+              ><span id="quick-result" role="status"></span>
+            </div>
+          </section>
+          <div class="editor-projects" id="project-list"></div>
+          <div class="editor-form" id="project-form" hidden>
+            <div class="editor-form-heading">
+              <h3 id="project-form-title">Edit project</h3>
+              <button id="cancel-edit" class="editor-close" aria-label="Close project editor">×</button>
+            </div>
+            <div class="editor-edit-grid">
+              <div class="editor-thumbnail">
+                <img id="image-preview" alt="Thumbnail preview" /><label class="editor-upload"
+                  >Upload thumbnail<input
+                    id="image-upload"
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp" /></label
+                ><button id="reset-image" class="editor-text-btn">Use YouTube thumbnail</button
+                ><small>JPG, PNG or WebP. Images are automatically resized and compressed for web.</small>
+              </div>
+              <div class="editor-fields">
+                <label
+                  >Project title<input
+                    id="edit-title"
+                    maxlength="110"
+                    placeholder="Video or project title" /></label
+                ><label
+                  >Creator / channel<input id="edit-creator" maxlength="80" placeholder="@Creator"
+                /></label>
+                <label
+                  >Creator's Twitch channel URL<input
+                    id="edit-creator-url"
+                    inputmode="url"
+                    placeholder="https://www.twitch.tv/ironmouse"
+                  /><small class="fy-field-hint"
+                    >Clicking the creator name opens this Twitch channel. Leave blank if there is no confirmed
+                    link.</small
+                  ></label
+                >
+                <label
+                  >Project type<select id="edit-project-type">
+                    <option value="fan">♡ Fan edit</option>
+                    <option value="commission">✓ Commission</option>
+                    <option value="concept">✦ Concept / personal</option>
+                    <option value="none">No label</option>
+                  </select></label
+                ><label
+                  >YouTube video URL or ID<input
+                    id="edit-video"
+                    placeholder="https://youtube.com/watch?v=... or /shorts/..." /></label
+                ><label
+                  >YouTube views (optional)<input
+                    id="edit-views"
+                    type="number"
+                    min="0"
+                    step="1"
+                    placeholder="Leave empty to hide" /></label
+                ><label
+                  >Project URL (optional)<input
+                    id="edit-url"
+                    type="url"
+                    inputmode="url"
+                    placeholder="https://fyeniks.xyz/" /></label
+                ><label
+                  >Project description<input
+                    id="edit-description"
+                    maxlength="250"
+                    placeholder="Project description" /></label
+                ><label
+                  >Video format<select id="edit-format">
+                    <option value="short">YouTube Short</option>
+                    <option value="video">Full YouTube video</option>
+                  </select></label
+                ><label
+                  >Project screenshot / thumbnail URL (optional)<input
+                    id="edit-image"
+                    placeholder="https://... or assets/my-thumbnail.jpg" /></label
+                ><label
+                  >Section<select id="edit-section">
+                    <option value="shorts">Short-form clips</option>
+                    <option value="long-form">Long-form videos</option>
+                    <option value="thumbnails">Thumbnails</option>
+                    <option value="other-projects">Other projects</option>
+                  </select></label
+                ><label
+                  >Thumbnail by Fyeniks<select id="edit-own-thumb">
+                    <option value="">Not mine</option>
+                    <option>Simple</option>
+                    <option>Custom</option>
+                  </select></label
+                ><label class="editor-toggle"
+                  ><input id="edit-visible" type="checkbox" checked /> Show in Portfolio</label
+                >
+                <div class="editor-form-actions">
+                  <button id="save-project" class="editor-primary">Save project</button
+                  ><button id="delete-project" class="editor-danger" hidden>Delete added project</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="editor-pane" id="pane-home" hidden>
+          <div class="editor-heading">
+            <div>
+              <span class="editor-kicker">02 / FRONT PAGE</span>
+              <h2>Pick what stands out.</h2>
+              <p>
+                Featured shows your latest Short. Most viewed uses the highest saved view count. Pick your
+                Favourite below and export to publish.
+              </p>
+            </div>
+          </div>
+          <div id="featured-selects" class="editor-featured-grid"></div>
+          <div class="editor-home-copy">
+            <h3>Hero text</h3>
+            <label>First headline line<input id="hero-headline" maxlength="75" /></label
+            ><label>Accent line<input id="hero-accent" maxlength="75" /></label
+            ><label
+              >About me (right-hand card)<textarea
+                id="hero-about"
+                rows="5"
+                maxlength="600"
+                placeholder="Tell visitors about yourself"
+              ></textarea></label
+            ><button class="editor-primary" id="save-home">Save homepage</button>
+          </div>
+          <section class="editor-workflow-edit">
+            <h3>Optional project screenshots</h3>
+            <p>
+              The homepage shows Photoshop, Premiere Pro and After Effects icons by default. You can replace
+              any icon with one of your own project screenshots. Export to publish.
+            </p>
+            <div class="editor-workflow-grid">
+              <label
+                >Premiere Pro screenshot<input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  data-workflow-upload="premiere" /><img
+                  data-workflow-preview="premiere"
+                  alt="Premiere workflow preview" /></label
+              ><label
+                >After Effects screenshot<input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  data-workflow-upload="aftereffects" /><img
+                  data-workflow-preview="aftereffects"
+                  alt="After Effects workflow preview" /></label
+              ><label
+                >Photoshop screenshot<input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  data-workflow-upload="photoshop" /><img
+                  data-workflow-preview="photoshop"
+                  alt="Photoshop work preview"
+              /></label>
+            </div>
+            <button class="editor-secondary" id="clear-workflow">Clear custom screenshots</button>
+          </section>
+        </div>
+        <div class="editor-pane" id="pane-settings" hidden>
+          <div class="editor-heading">
+            <div>
+              <span class="editor-kicker">03 / PUBLISH</span>
+              <h2>Take your edits live.</h2>
+              <p>No account or extra backend needed for a static site.</p>
+            </div>
+          </div>
+          <div class="editor-publish">
+            <article>
+              <span>1</span>
+              <div>
+                <h3>Edit and preview</h3>
+                <p>Upload photos and edit projects here. Click the preview links to check them.</p>
+              </div>
+            </article>
+            <article>
+              <span>2</span>
+              <div>
+                <h3>Export a single file</h3>
+                <p>
+                  Use “Export changes” to download <strong>site-overrides.js</strong>. Your image uploads are
+                  included in this file.
+                </p>
+              </div>
+            </article>
+            <article>
+              <span>3</span>
+              <div>
+                <h3>Replace it on your hosting</h3>
+                <p>
+                  Upload the downloaded file to the same directory as <code>index.html</code>. Everyone will
+                  see your new content after a refresh.
+                </p>
+              </div>
+            </article>
+          </div>
+          <div class="editor-settings-actions">
+            <button id="export-bottom" class="editor-primary">Export changes ↓</button
+            ><button id="backup" class="editor-secondary">Download JSON backup</button
+            ><label class="editor-secondary editor-import"
+              >Import JSON backup<input id="import" type="file" accept="application/json,.json" /></label
+            ><button id="reset" class="editor-danger">Reset local draft</button>
+          </div>
+          <p class="editor-disclaimer">
+            This editor is client-side. It does not log in to your hosting, publish automatically, or protect
+            private data. Anyone with access to the editor can create their own local preview but cannot
+            change the public website without access to your hosting.
+          </p>
+        </div>
+      </section>
+    </main>
+    <script src="site-config.js"></script>
+    <script src="site-overrides.js"></script>
+    <script src="assets/editor.js"></script>
+  </body>
+</html>

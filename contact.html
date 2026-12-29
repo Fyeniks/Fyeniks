@@ -1,137 +1,440 @@
 <!doctype html>
+
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Contact Fyeniks for editing and collaboration enquiries." />
-    <title>Contact - Fyeniks</title>
-    <link rel="icon" type="image/png" href="assets/favicon.png?v=126" />
-    <link rel="shortcut icon" href="assets/favicon.ico?v=126" />
-    <link rel="stylesheet" href="style.css?v=128" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Contact Fyeniks for editing and collaboration enquiries." name="description" />
+    <title>Contact - ✦ Fyeniks ✦</title>
+    <link href="assets/favicon.png?v=200" rel="icon" type="image/png" />
+    <link href="assets/favicon.ico?v=200" rel="shortcut icon" />
+
+    <link rel="stylesheet" href="assets/style.css" />
   </head>
-  <body class="subpage-body" data-page="contact">
+  <body class="subpage-body v3-contact" data-page="contact">
     <div class="ambient ambient-1"></div>
     <div class="ambient ambient-2"></div>
     <div class="grain"></div>
     <main class="subpage">
       <div class="sub-wrap">
-        <header class="subnav">
-          <a class="sub-brand" href="index.html"
-            ><img class="sub-brand-avatar" src="assets/avatar.png" alt="" /><b data-brand></b></a
-          ><a class="back" href="index.html">← Back to Hub</a>
-        </header>
         <section class="sub-card contact-layout">
           <div class="contact-copy">
             <div class="page-heading">
-              <span data-page-kicker></span>
-              <h1 data-page-title></h1>
-              <p data-page-intro></p>
+              <span data-page-kicker=""></span>
+              <h1 data-page-title=""></h1>
+              <p data-page-intro=""></p>
             </div>
           </div>
           <aside class="contact-options">
-            <div class="discord-preference">
-              <strong>Want the fastest reply?</strong>
-              <p>
-                Contact me on Discord — it’s the quickest way to discuss your project. Use the message builder
-                below to prepare your first message for Discord, X / Twitter or email.
-              </p>
-            </div>
             <div class="contact-links" id="contact-links"></div>
           </aside>
-          <form class="commission-form" id="commission-form">
-            <div class="commission-form-heading">
-              <span>FIRST MESSAGE BUILDER</span>
-              <h2>Describe your inquiry</h2>
-              <p>
-                Fields marked * are required. Please include a Discord or X / Twitter handle so I can follow
-                up.
-              </p>
+          <form id="currency-converter" hidden></form>
+          <form class="commission-form commission-form-v2" id="commission-form" novalidate="">
+            <div class="commission-form-heading form-v2-heading">
+              <h2>Tell me about <span>our first project.</span></h2>
             </div>
-            <div class="inquiry-fields">
-              <label
-                >Your name / creator name *<input name="name" autocomplete="name" required maxlength="100"
-              /></label>
-              <label
-                >Your email (optional)<input name="email" type="email" autocomplete="email" maxlength="254"
-              /></label>
-              <label class="inquiry-full"
-                >Service *<select name="service" id="inquiry-service" required></select
-              ></label>
-              <label id="inquiry-tier-field" hidden
-                >Tier (optional)<select name="tier" id="inquiry-tier" disabled>
-                  <option value="">Not sure yet / No preference</option>
-                </select></label
-              >
-              <label id="inquiry-pack-field" hidden
-                >Pack (optional)<select name="pack" id="inquiry-pack" disabled>
-                  <option value="">No pack / Decide later</option>
-                </select></label
-              >
-              <label
-                >Preferred contact *<select name="platform" id="inquiry-platform" required>
-                  <option value="Discord">Discord — fastest reply</option>
-                  <option value="X / Twitter">X / Twitter</option>
-                </select></label
-              >
-              <label
-                ><span id="inquiry-handle-label">Discord username *</span
-                ><input
-                  name="handle"
-                  id="inquiry-handle"
-                  required
-                  maxlength="100"
-                  placeholder="Your Discord username"
-                  autocapitalize="none"
-                  spellcheck="false"
-              /></label>
-              <label>Deadline (optional)<input name="deadline" type="date" /></label>
-              <label class="inquiry-budget-field"
-                >Budget (optional)
-                <span class="inquiry-budget-control">
-                  <input name="budget" maxlength="100" inputmode="decimal" placeholder="e.g. 300" />
-                  <select name="currency" id="inquiry-currency" aria-label="Budget currency">
-                    <option value="PLN">PLN</option>
-                    <option value="EUR">EUR</option>
-                    <option value="USD">USD</option>
-                  </select>
-                </span>
-              </label>
-              <div class="inquiry-brief inquiry-full">
-                <strong>What to include</strong>
-                <p id="inquiry-guidance"></p>
+            <div class="order-form-layout">
+              <div class="order-form-main">
+                <fieldset class="order-fieldset">
+                  <legend><span>01</span> Your project</legend>
+                  <div class="inquiry-fields">
+                    <template id="service-template"
+                      ><section class="service-card">
+                        <label class="inquiry-full"
+                          >Service *<select required name="service" data-part="inquiry-service"></select
+                        ></label>
+                        <label data-part="main-package"
+                          >Package<select name="tier" data-part="inquiry-tier"></select
+                        ></label>
+                        <label>Bundle<select name="pack" data-part="inquiry-pack"></select></label>
+                        <label
+                          >Billable VOD hours<input
+                            type="number"
+                            min="1"
+                            step="1"
+                            value="1"
+                            required
+                            name="hours"
+                            data-part="main-hours"
+                        /></label>
+                        <div class="calc-only inquiry-full" hidden>
+                          <label>Unit price<input type="number" step=".01" min="0" /></label>
+                          <label>Quantity<input type="number" min="1" step="1" value="1" /></label>
+                          <label
+                            >Discount %<input type="number" min="0" max="100" step=".5" value="0"
+                          /></label>
+                        </div>
+                        <section class="mix inquiry-full" hidden>
+                          <div class="mix-top">
+                            <strong class="mix-label"></strong><small class="mix-discount"></small>
+                          </div>
+                          <div class="mix-scroll">
+                            <div class="mix-body"></div>
+                          </div>
+                        </section>
+                        <div class="inquiry-full" data-part="edit-extras" hidden>
+                          <h4>Optional extras</h4>
+                          <div class="extra-grid">
+                            <div class="extra" data-part="thumbnails-option">
+                              <label class="extra-toggle"
+                                ><input type="checkbox" data-part="cover-request" /><span
+                                  >Thumbnail<small></small></span
+                                ><b></b
+                              ></label>
+                              <small class="extra-hint"
+                                >Add a thumbnail designed for your edit. Select it to see available styles and
+                                prices.</small
+                              >
+                              <label data-part="cover-settings" hidden
+                                >Thumbnail style<select data-part="cover-style"></select
+                              ></label>
+                            </div>
+                            <div class="extra" data-part="vod-scrubbing-option">
+                              <label class="extra-toggle"
+                                ><input type="checkbox" data-part="vod-request" /><span
+                                  >VOD Scrubbing<small></small></span
+                                ><b></b
+                              ></label>
+                              <small class="extra-hint"
+                                >I’ll review your footage and cut out the moments to use in your edit.</small
+                              >
+                              <div data-part="vod-settings" hidden>
+                                <strong
+                                  data-part="vod-package-name"
+                                  style="color:#59f4ec;font-size:14px"
+                                ></strong>
+                                <label
+                                  >Billable hours<input
+                                    type="number"
+                                    min="1"
+                                    step="1"
+                                    value="1"
+                                    required
+                                    data-part="vod-hours"
+                                /></label>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="fee-picks inquiry-full">
+                          <label><input type="checkbox" data-part="rush" /> Rush Fee <b>+35%</b></label>
+                          <label><input type="checkbox" data-part="privacy" /> Privacy Fee <b>+25%</b></label>
+                        </div>
+                        <div class="complexity-fields inquiry-full" hidden>
+                          <div class="cost-head" aria-hidden="true">
+                            <span>Complexity</span><span>Base price</span
+                            ><span>Add (<span class="cost-code">PLN</span>)</span>
+                          </div>
+                          <label
+                            ><span class="cost-name">Service</span
+                            ><span class="cost-price"><strong></strong><small></small></span
+                            ><input
+                              aria-label="Service complexity surcharge"
+                              type="number"
+                              step="0.01"
+                              min="0"
+                              inputmode="decimal"
+                              value="0.00"
+                              data-part="complexity"
+                          /></label>
+                          <label
+                            ><span class="cost-name">Thumbnail</span
+                            ><span class="cost-price"><strong></strong><small></small></span
+                            ><input
+                              aria-label="Thumbnail complexity surcharge"
+                              type="number"
+                              step="0.01"
+                              min="0"
+                              inputmode="decimal"
+                              value="0.00"
+                              data-part="thumb-cost"
+                          /></label>
+                          <label
+                            ><span class="cost-name">VOD</span
+                            ><span class="cost-price"><strong></strong><small></small></span
+                            ><input
+                              aria-label="VOD complexity surcharge"
+                              type="number"
+                              step="0.01"
+                              min="0"
+                              inputmode="decimal"
+                              value="0.00"
+                              data-part="vod-cost"
+                          /></label>
+                        </div></section
+                    ></template>
+                    <div class="inquiry-full" id="order-lines"></div>
+                    <label
+                      >Ideal deadline <span id="deadline-marker">*</span
+                      ><input required name="deadline" type="date"
+                    /></label>
+                    <label class="inquiry-budget-field"
+                      >Your budget <span id="budget-marker">*</span>
+                      <span class="inquiry-budget-control"
+                        ><input
+                          inputmode="decimal"
+                          maxlength="100"
+                          required
+                          name="budget"
+                          placeholder="e.g. 300"
+                        />
+                        <select aria-label="Budget currency" id="inquiry-currency" name="currency">
+                          <option value="PLN">PLN</option>
+                          <option value="EUR">EUR</option>
+                          <option value="USD">USD</option>
+                        </select>
+                      </span>
+                    </label>
+                  </div>
+                </fieldset>
+                <fieldset class="order-fieldset">
+                  <legend><span>02</span> About you</legend>
+                  <div class="inquiry-fields">
+                    <label
+                      >Your name or creator name *<input
+                        autocomplete="name"
+                        maxlength="100"
+                        name="name"
+                        placeholder="What should I call you?"
+                        required=""
+                    /></label>
+                    <label
+                      >Email *<input
+                        required
+                        autocomplete="email"
+                        maxlength="254"
+                        name="email"
+                        placeholder="you@example.com"
+                        type="email"
+                    /></label>
+                    <label
+                      >Where should I reply? *<select id="inquiry-platform" name="platform" required="">
+                        <option value="Discord">Discord</option>
+                        <option value="X / Twitter">X / Twitter</option>
+                      </select></label
+                    >
+                    <label
+                      ><span id="inquiry-handle-label">Discord username *</span
+                      ><input
+                        autocapitalize="none"
+                        id="inquiry-handle"
+                        maxlength="100"
+                        name="handle"
+                        placeholder="Your Discord username"
+                        required=""
+                        spellcheck="false"
+                    /></label>
+                  </div>
+                </fieldset>
+                <fieldset class="order-fieldset">
+                  <legend><span>03</span> Your idea</legend>
+                  <div class="inquiry-brief">
+                    <strong>What to include</strong>
+                    <p id="inquiry-guidance"></p>
+                    <p id="style-references" hidden></p>
+                  </div>
+                  <label class="order-details-label"
+                    >Project details *<textarea
+                      id="inquiry-details"
+                      maxlength="5000"
+                      name="details"
+                      placeholder="Tell me about your project."
+                      required=""
+                      rows="6"
+                    ></textarea>
+                  </label>
+                  <div class="order-send-panel">
+                    <div class="inquiry-actions">
+                      <button data-copy-inquiry="discord" id="copy-inquiry" type="button">
+                        Copy for Discord</button
+                      ><button data-copy-inquiry="x" id="copy-inquiry-x" type="button">Copy message</button>
+                      <a href="mailto:fyeniksparty@gmail.com" id="email-inquiry">Open email app ↗</a>
+                    </div>
+                    <p aria-live="polite" id="inquiry-status" role="status"></p>
+                    <textarea
+                      aria-label="Prepared message, select and copy"
+                      hidden=""
+                      id="inquiry-copy-fallback"
+                      readonly=""
+                      rows="8"
+                    ></textarea>
+                  </div>
+                </fieldset>
               </div>
-              <label class="inquiry-full"
-                >Project details *<textarea
-                  name="details"
-                  id="inquiry-details"
-                  required
-                  rows="7"
-                  maxlength="5000"
-                ></textarea>
-              </label>
+              <div class="fy-summary-column">
+                <aside aria-label="Your inquiry summary" class="order-summary" id="order-summary">
+                  <h3>Your request</h3>
+                  <dl id="service-summary" aria-live="polite"></dl>
+                  <dl>
+                    <div>
+                      <dt>Processing fee (5%)</dt>
+                      <dd id="summary-processing">Calculated after selection</dd>
+                    </div>
+                  </dl>
+                  <div class="order-estimate">
+                    <span>Estimated total</span><strong id="summary-price">Select a package</strong>
+                  </div>
+                  <details class="fy-plan">
+                    <summary>Payment details</summary>
+                    <p id="plan-preview"></p>
+                    <a href="tos.html#payments">Stripe payment schedule ↗</a>
+                  </details>
+                  <p class="estimate-note">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 18H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-7l-5 4zM7 9h10M7 13h6" />
+                    </svg>
+                    <span><span id="estimate-scope"></span>We’ll confirm the final price and details on <strong>Discord or X</strong>.</span>
+                  </p>
+                </aside>
+                <div class="quote-tools">
+                  <button
+                    aria-controls="fy-calculator-dialog"
+                    aria-expanded="false"
+                    class="fy-calculator-trigger"
+                    id="fy-calculator-trigger"
+                    type="button"
+                  >
+                    Price Calculator <span aria-hidden="true">↗</span>
+                  </button>
+                  <button type="button" id="fx-open" aria-haspopup="dialog" aria-controls="fx-modal">
+                    Convert Price <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+                <dialog id="fx-modal" class="contact-fx" aria-labelledby="fx-title">
+                  <div class="fx-title-row">
+                    <strong id="fx-title">Currency converter</strong
+                    ><button type="button" aria-label="Close converter">×</button>
+                  </div>
+                  <div class="fx-heading">
+                    <a
+                      id="fx-source"
+                      target="_blank"
+                      rel="noopener"
+                      href="https://nbp.pl/en/statistic-and-financial-reporting/rates/table-a/"
+                    ></a>
+                  </div>
+                  <div class="fx-values">
+                    <label
+                      >PLN<input
+                        form="currency-converter"
+                        inputmode="decimal"
+                        maxlength="14"
+                        data-fx="PLN"
+                        autocomplete="off"
+                    /></label>
+                    <label
+                      >EUR<input
+                        form="currency-converter"
+                        inputmode="decimal"
+                        maxlength="14"
+                        data-fx="EUR"
+                        autocomplete="off"
+                    /></label>
+                    <label
+                      >USD<input
+                        form="currency-converter"
+                        inputmode="decimal"
+                        maxlength="14"
+                        data-fx="USD"
+                        autocomplete="off"
+                    /></label>
+                  </div>
+                  <small id="fx-rates"></small>
+                </dialog>
+              </div>
             </div>
-            <p class="inquiry-delivery-note">
-              <strong>Copy the prepared message and send it to me by email or paste it into my DMs on X / Twitter.</strong>
-              The form can open your email app with the message already prepared for you.
-            </p>
-            <div class="inquiry-actions">
-              <button type="submit">OPEN EMAIL APP ↗</button
-              ><button type="button" id="copy-inquiry">COPY MESSAGE</button>
-            </div>
-            <p id="inquiry-status" role="status" aria-live="polite"></p>
-            <textarea
-              id="inquiry-copy-fallback"
-              aria-label="Prepared message — select and copy"
-              readonly
-              hidden
-              rows="8"
-            ></textarea>
           </form>
         </section>
-        <footer>© <span data-current-year></span> <span data-brand></span>.</footer>
+        <footer></footer>
       </div>
     </main>
-    <script src="site-config.js?v=126"></script>
-    <script src="app.js?v=126"></script>
+
+    <script src="site-config.js"></script>
+    <script src="site-overrides.js"></script>
+    <script src="assets/app.js"></script>
+
+    <dialog aria-labelledby="fy-calculator-title" class="fy-calculator-dialog" id="fy-calculator-dialog">
+      <div class="fy-calc-head">
+        <div>
+          <h2 id="fy-calculator-title">Price Calculator</h2>
+          <small id="fy-calc-status" role="status">Saved on this device</small>
+        </div>
+        <button type="button" id="fy-calc-jump" title="View breakdown">
+          Total <strong id="fy-calc-live"></strong> ↓</button
+        ><button aria-label="Close calculator" class="fy-calc-close" id="fy-calc-close" type="button">
+          ×
+        </button>
+      </div>
+      <div class="calc-layout">
+        <div class="calc-editor">
+          <p class="sandbox-note">Changes here stay separate from your request.</p>
+          <div class="quote-toolbar">
+            <b>Services</b><button type="button" id="fy-calc-new">Start over</button
+            ><button type="button" id="fy-calc-add">+ Add service</button>
+          </div>
+          <button type="button" id="fy-calc-import" hidden>+ Add selection from form</button>
+          <div id="fy-calc-services" aria-label="Select a service to edit"></div>
+          <div class="quote-actions">
+            <strong id="fy-calc-active"></strong
+            ><button type="button" id="fy-calc-duplicate">Duplicate</button
+            ><button type="button" id="fy-calc-undo" hidden>Undo removal</button
+            ><button type="button" id="fy-calc-remove">Remove</button>
+          </div>
+          <div id="calc-lines"></div>
+          <button id="fy-calc-top" type="button">↑ Back to services</button
+          ><button id="fy-calc-next" type="button">View estimate ↓</button>
+        </div>
+        <div class="calc-controls">
+          <h3 class="quote-heading">Breakdown</h3>
+          <div id="calc-items"></div>
+          <div class="fy-calc-toggles" role="group" aria-label="Optional fees">
+            <label><input id="fy-calc-processing" type="checkbox" checked /> Payment processing (+5%)</label>
+          </div>
+          <div class="fy-calc-fields fy-calc-fields-lower">
+            <label
+              >Final discount (PLN)<input
+                id="fy-calc-fixed-discount"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.01"
+                value="0"
+            /></label>
+          </div>
+          <div class="fy-calc-breakdown" aria-live="polite">
+            <div><span>Base subtotal</span><strong id="fy-calc-subtotal">45.00 PLN</strong></div>
+            <div id="fy-calc-saving-row" hidden>
+              <span>Discounts</span><strong id="fy-calc-saving"></strong>
+            </div>
+            <div id="fy-calc-rush-row" hidden>
+              <span>Rush Fee (35%)</span><strong id="fy-calc-rush-value"></strong>
+            </div>
+            <div id="fy-calc-privacy-row" hidden>
+              <span>Privacy Fee (25%)</span><strong id="fy-calc-privacy-value"></strong>
+            </div>
+            <div id="fy-calc-extra-row" hidden>
+              <span>Complexity cost</span><strong id="fy-calc-extra-value"></strong>
+            </div>
+            <div id="fy-calc-fee-row" hidden>
+              <span>Payment processing (5%)</span><strong id="fy-calc-fee"></strong>
+            </div>
+            <div id="fy-calc-fixed-discount-row" hidden>
+              <span>Final discount</span><strong id="fy-calc-fixed-saving"></strong>
+            </div>
+            <div class="fy-calc-total">
+              <span>Estimated final price</span><strong id="fy-calc-total">47.25 PLN</strong>
+            </div>
+          </div>
+          <div class="fy-plan" id="calc-plan"></div>
+          <div class="estimate-actions">
+            <button class="fy-calc-copy" id="fy-calc-copy" type="button">Copy calculation</button>
+            <button id="fy-calc-pdf" type="button">Download PDF</button>
+          </div>
+          <button id="back-edit" type="button">↑ Back to services</button>
+        </div>
+      </div>
+    </dialog>
+    <script src="assets/calculator.js"></script>
   </body>
 </html>
